@@ -29,6 +29,13 @@ body{
   font-family:var(--font-sans);font-size:16px;line-height:1.65;
   -webkit-font-smoothing:antialiased;
 }
+/* bg: ภาพวาชิเมเปิ้ลจาง ๆ ใต้เนื้อหา (ซ่อนตอนพิมพ์) */
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:url("images/bg/index-bg.jpg") center/cover no-repeat;
+  opacity:.5;
+}
+@media print{body::before{display:none}}
 .wrap{width:min(1120px,calc(100% - 40px));margin-inline:auto}
 @media (max-width:640px){.wrap{width:calc(100% - 28px)}}
 a{color:inherit}

@@ -1,7 +1,7 @@
 /* Osaka 2026 — service worker: แคชทั้งเว็บไว้เปิดออฟไลน์ (ใช้ตอนสัญญาณตกในรถไฟ/ใต้ดิน)
    กลยุทธ์: stale-while-revalidate — ตอบจากแคชทันที แล้วดึงของใหม่อัปเดตเบื้องหลังเมื่อออนไลน์
    แก้ไฟล์หน้าเว็บครั้งใหญ่แล้วอยากบังคับรีเฟรช: เปลี่ยนเลข VERSION ด้านล่าง */
-var VERSION = 'v6';
+var VERSION = 'v7';
 var CACHE = 'osaka2026-' + VERSION;
 var PRECACHE = [
   './',
@@ -26,7 +26,18 @@ var PRECACHE = [
   './favicon-32.png',
   './apple-touch-icon.png',
   './icon-192.png',
-  './icon-512.png'
+  './icon-512.png',
+  './images/bg/index-bg.jpg',
+  './images/bg/utility-bg.jpg',
+  './images/bg/day-1-bangkok-kyoto.jpg',
+  './images/bg/day-2-kiyomizu-gion-nanzenji.jpg',
+  './images/bg/day-3-arashiyama-universal-city.jpg',
+  './images/bg/day-4-universal-studios.jpg',
+  './images/bg/day-5-kaiyukan-namba.jpg',
+  './images/bg/day-6-kuromon-nara.jpg',
+  './images/bg/day-7-osaka-castle-midosuji.jpg',
+  './images/bg/day-8-minoo-rinku.jpg',
+  './images/bg/day-9-return-bangkok.jpg'
 ];
 
 self.addEventListener('install', function (e) {

@@ -44,6 +44,13 @@ body{
   line-height:1.65;
   -webkit-font-smoothing:antialiased;
 }
+/* bg: ภาพประจำวันแบบจาง ๆ ใต้เนื้อหา (ซ่อนตอนพิมพ์) */
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:url("images/bg/day-2-kiyomizu-gion-nanzenji.jpg") center/cover no-repeat;
+  opacity:.2;
+}
+@media print{body::before{display:none}}
 h1,h2,h3,h4,p,dl,dd,figure{margin:0}
 ul,ol{margin:0;padding:0;list-style:none}
 a{color:inherit}
