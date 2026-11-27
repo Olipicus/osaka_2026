@@ -287,7 +287,7 @@
 /* ================= ข้อมูลกลาง (source of truth) ================= */
 const RATE_DEFAULT = 0.22;
 const START = new Date(2026, 10, 28); // 28 พ.ย. 2026 (วันถึง KIX)
-const N_DAYS = 9;    // 28 พ.ย. – 6 ธ.ค. 2026 (เที่ยวบินใหม่: ถึง 18:15 / กลับบิน 10:30)
+const N_DAYS = 9;    // 28 พ.ย. – 6 ธ.ค. 2026 (เที่ยวบินใหม่: ถึง 19:15 / กลับบิน 10:30)
 const N_NIGHTS = 8;
 const DAYS_TH = ['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัส','ศุกร์','เสาร์'];
 const MONTHS_TH = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
@@ -308,7 +308,7 @@ const HOTELS = [
   { id:'grandwest', name:'The GrandWest Arashiyama (ทางเลือกโซน Arashiyama)', area:'kyoto', price:30000, lat:35.0150, lng:135.6812, walkHub:10,
     note:'บูติค 10 ห้อง ห้องรับได้ถึง 5 คน กว้างแบบวิลล่า (คะแนน 9/10) · เดิน 5 นาทีจากสถานี Hankyu Arashiyama · ~10 นาทีจาก JR Saga-Arashiyama · ป่าไผ่/วัด Tenryu-ji 10–15 นาที · ⚠️ ร้านแถวนั้นปิด ~21:00 + หน้างานรับถึง ~22:00 (โรงแรมเดิมก่อนกลับมาใช้ Vischio 14 พ.ย.)' },
   { id:'vischio', name:'Hotel Vischio Kyoto by GRANVIA ✅จองแล้ว 28–30 พ.ย.', area:'kyoto', price:30000, lat:34.9820, lng:135.7600, walkHub:0,
-    note:'คืน 1–2 · ตรงข้าม Kyoto Stn ทางออก Hachijo เดิน 2 นาที · ห้อง Triple 26 ม². 3 เตียง · อ่างน้ำใหญ่+ซาวน่า · front 24 ชม. — Day 1 ถึงดึก 21:15 เดินถึงห้องเลย · Day 3 ขึ้น JR Sagano ชานชาลา 30–33 ไป Arashiyama + ฝากกระเป๋าวันย้าย' },
+    note:'คืน 1–2 · ตรงข้าม Kyoto Stn ทางออก Hachijo เดิน 2 นาที · ห้อง Triple 26 ม². 3 เตียง · อ่างน้ำใหญ่+ซาวน่า · front 24 ชม. — Day 1 ถึงดึก 22:15 เดินถึงห้องเลย · Day 3 ขึ้น JR Sagano ชานชาลา 30–33 ไป Arashiyama + ฝากกระเป๋าวันย้าย' },
   { id:'ranzan', name:'Kyoto Arashiyama Ranzan Hotel (ทางเลือกโซนธรรมชาติ)', area:'kyoto', price:32000, lat:35.0085, lng:135.6723, walkHub:0,
     note:'Kyoto คืนที่ 3–4 · ริมแม่น้ำ Katsura ใกล้สะพาน Togetsukyo · กว้าง เหมาะครอบครัว · มีออนเซ็น · เดินป่าไผ่ได้เลย' },
   { id:'kadensho', name:'Kadensho, Arashiyama Onsen (Kyoritsu Resort)', area:'kyoto', price:40000, lat:35.0066, lng:135.6715, walkHub:0,
@@ -721,8 +721,8 @@ function S(place, title, time, ticket, note) {
 /* ticket = {a: adult yen, c: child yen, label} หรือ null = ฟรี */
 
 const ACTIVITIES = [
-  A('flight_in', '🛬', 'เที่ยวบิน XJ610 ถึง KIX', [S('kix', 'ถึง KIX 18:15 (เวลาญี่ปุ่น)', '18:15', null, 'DMK 10:40 → KIX 18:15 · immigration ~1 ชม. → ออกจากสนามบิน ~19:15')], { movable:false, fixedDay:0, startsAt:'kix' }),
-  A('checkin_d1', '🧳', 'เข้าที่พัก — เช็คอิน + ฝากกระเป๋า', [S('hotel_base', 'เช็คอิน / ฝากกระเป๋า ก่อนออกมาเที่ยว', '20:00', null, 'บินถึง KIX 18:15 → ออกจากสนามบิน ~19:15 → ถึงโรงแรม Namba ~20:00 · ผ่านเวลาเช็คอินมาตรฐาน (15:00) แล้ว เข้าห้องได้ทันที · วางกระเป๋า ล้างหน้า แล้วออกมาหาอาหารเย็นใกล้ ๆ')], { movable:false, fixedDay:0 }),
+  A('flight_in', '🛬', 'เที่ยวบิน XJ610 ถึง KIX', [S('kix', 'ถึง KIX 19:15 (เวลาญี่ปุ่น)', '19:15', null, 'DMK 11:40 → KIX 19:15 · immigration ~1 ชม. → ออกจากสนามบิน ~20:15')], { movable:false, fixedDay:0, startsAt:'kix' }),
+  A('checkin_d1', '🧳', 'เข้าที่พัก — เช็คอิน + ฝากกระเป๋า', [S('hotel_base', 'เช็คอิน / ฝากกระเป๋า ก่อนออกมาเที่ยว', '21:00', null, 'บินถึง KIX 19:15 → ออกจากสนามบิน ~20:15 → ถึงโรงแรม Namba ~21:00 · ผ่านเวลาเช็คอินมาตรฐาน (15:00) แล้ว เข้าห้องได้ทันที · วางกระเป๋า ล้างหน้า แล้วออกมาหาอาหารเย็นใกล้ ๆ')], { movable:false, fixedDay:0 }),
   A('dotonbori_d1', '🍢', 'เดินเล่น Dotonbori + อาหารเย็นมื้อแรก', [S('dotonbori', 'Dotonbori', '20:30–22:00', null, 'แกงกะหรี่/ราเม็ง/ทาโกะยากิ — ร้านเด็กกินง่าย · เดินชิล ๆ ไม่รีบ แล้วกลับมาพักเร็วเพราะเด็กเหนื่อยจากเที่ยวบินบ่าย')], { movable:false, fixedDay:0, tags:['dotonbori'] }),
 
   A('kuromon', '🐟', 'ข้าวเช้าตลาด Kuromon Ichiba', [S('kuromon', 'ตลาด Kuromon', '08:00–09:30', null, 'ปลาดิบ ทามาโกะยากิ ผลไม้ — ตื่นเช้า (jet lag) ถือเป็นโบนัส')]),
@@ -770,8 +770,8 @@ const ACTIVITIES = [
 
 function activityStops(act) {
   if (act.id === 'checkin_d1' && state.kyotoWhen === 'first') {
-    return [S('hotel_base', 'เช็คอิน Hotel Vischio Kyoto + วางกระเป๋า', '~21:15', null,
-      'บินถึง KIX 18:15 → Haruka ~19:45 ถึง Kyoto Stn ~21:05 → ทางออก Hachijo เดิน 2 นาทีถึงโรงแรม ~21:15 (ไม่ต้องต่อรถไฟ/แท็กซี่ · front 24 ชม.) · อาหารเย็น: Ramen Street ชั้น 10 ของสถานี (เปิดถึง ~22:00) / conbini 24 ชม. — ไม่ต้องซื้อข้าวกล่องล่วงหน้า')];
+    return [S('hotel_base', 'เช็คอิน Hotel Vischio Kyoto + วางกระเป๋า', '~22:15', null,
+      'บินถึง KIX 19:15 → Haruka ~20:45 ถึง Kyoto Stn ~22:05 → ทางออก Hachijo เดิน 2 นาทีถึงโรงแรม ~22:15 (ไม่ต้องต่อรถไฟ/แท็กซี่ · front 24 ชม.) · อาหารเย็น: ซื้อข้าวกล่องที่ KIX ก่อนขึ้น Haruka (Ramen Street ชั้น 10 ของสถานี ปิด ~22:00 ไม่ทัน) / conbini 24 ชม.')];
   }
   if (act.id === 'train_to_kyoto' && state.kyotoWhen === 'first') {
     return state.bayOn
@@ -1060,7 +1060,7 @@ function computeWarnings() {
       w.push({ lv:'warn', t:`วัน${fmtDate(date)}: Kyoto ช่วงใบไม้แดงวันเสาร์-อาทิตย์คนล้น — ออกเช้ามาก ๆ หรือเปลี่ยนเป็นวันธรรมดา` });
     }
     if (d === 0 && acts.some(a => a.heavy)) {
-      w.push({ lv:'warn', t:`วัน${fmtDate(date)}: บินถึง KIX 18:15 น. ไม่ควรใส่กิจกรรมเต็มวัน (${acts.filter(a=>a.heavy).map(a=>a.emoji + a.title).join(', ')})` });
+      w.push({ lv:'warn', t:`วัน${fmtDate(date)}: บินถึง KIX 19:15 น. ไม่ควรใส่กิจกรรมเต็มวัน (${acts.filter(a=>a.heavy).map(a=>a.emoji + a.title).join(', ')})` });
     }
     if (acts.filter(a => a.heavy).length >= 2) {
       w.push({ lv:'warn', t:`วัน${fmtDate(date)}: มีกิจกรรมหลัก 2 อย่างในวันเดียว — เด็ก 5 ขวบอาจเหนื่อยมาก ถ้าเหนื่อยให้ย้าย/ตัดหนึ่งออก` });
@@ -1070,7 +1070,7 @@ function computeWarnings() {
     }
   }
   if (state.kyotoWhen === 'first') {
-    w.push({ lv:'info', t:'โหมด Kyoto คืนแรก (Hotel Vischio ติด Kyoto Stn): บินถึง KIX 18:15 → Haruka ~19:45 → Kyoto Stn ~21:05 → เดิน 2 นาทีเช็คอิน ~21:15 · อาหารเย็นยามดึกมีแถวสถานี (Ramen Street ถึง ~22:00) · วันอาทิตย์เที่ยวเมือง วัดน้ำใส+วัดทอง · วันจันทร์ JR Sagano ไป Arashiyama ออกเช้าก่อนคนเยอะ' });
+    w.push({ lv:'info', t:'โหมด Kyoto คืนแรก (Hotel Vischio ติด Kyoto Stn): บินถึง KIX 19:15 → Haruka ~20:45 → Kyoto Stn ~22:05 → เดิน 2 นาทีเช็คอิน ~22:15 · มื้อเย็นซื้อที่ KIX ก่อนขึ้นรถ (Ramen Street ปิด ~22:00) · conbini 24 ชม. แถวสถานี · วันอาทิตย์เที่ยวเมือง วัดน้ำใส+วัดทอง · วันจันทร์ JR Sagano ไป Arashiyama ออกเช้าก่อนคนเยอะ' });
   }
   if (state.kyotoWhen === 'first' && state.bayOn) {
     w.push({ lv:'info', t:'โหมด 3 โซน: คืน 3–4 แถว Universal City — เช้าวัน USJ เดิน ~5–10 นาทีถึงประตู + ค่ำวัน Kaiyukan ย้ายเข้า Namba (~35 นาที) เดิน Dotonbori ต่อ · ย่าน UC เงียบกว่า Namba ตอนกลางคืน และห้องครอบครัวหมดไว — ควรจองโรงแรม UC เร็ว' });
@@ -1300,7 +1300,7 @@ function renderDayDetail() {
   }
   html += `<div class="tl">`;
   // จุดเริ่มต้นของวัน
-  if (d === 0) html += blockHtml('🛬', 'เริ่มวันที่สนามบิน KIX', 'เที่ยวบิน XJ610 ถึง 18:15 (เวลาญี่ปุ่น)');
+  if (d === 0) html += blockHtml('🛬', 'เริ่มวันที่สนามบิน KIX', 'เที่ยวบิน XJ610 ถึง 19:15 (เวลาญี่ปุ่น)');
   else html += blockHtml('🏨', 'เริ่มวันจากโรงแรม', `${seg.startH.name} · ${yen(seg.startH.price)}/คืน`);
   let n = 0, lastPlace = null;
   seg.items.forEach(it => {
@@ -1381,7 +1381,7 @@ function renderDayDetail() {
 /* แผนสำรองรายวัน (ฝนตก / เด็กหมดแรง / ปิดกิจกรรม) — แสดงเป็นกล่องกางได้ท้ายแต่ละวัน · วันที่ 6 สลับจริงได้ผ่าน state.kobePlan */
 function backupPlanFor(d) {
   const B = {
-    0: { t:'วันเดินทาง — พักให้สุด', items:['ถึงโรงแรม ~21:15 — ไม่มีกิจกรรม นอนเลย','🍜 ถ้าลูกยังไหว: ข้าวเย็น Ramen Street ชั้น 10 ของสถานี (เปิดถึง ~22:00) แล้วนอนเร็ว'] },
+    0: { t:'วันเดินทาง — พักให้สุด', items:['ถึงโรงแรม ~22:15 — ไม่มีกิจกรรม นอนเลย','🍜 ข้าวเย็น = ข้าวกล่องจาก KIX ที่ซื้อก่อนขึ้น Haruka (Ramen Street ชั้น 10 ของสถานี ปิด ~22:00 ไม่ทัน) แล้วนอนเร็ว'] },
     1: { t:'ฝนตกวันเที่ยวเมือง (วัดน้ำใส/วัดทอง)', items:['⛩️ <b>Sanjusangendo</b> — หอไม้ยาว 120 ม. ประดิษฐานกันดารี 1,001 องค์ (ในร่มทั้งหมด เดินชมไม่นาน เด็กว้าว) · ใกล้ Kyoto Stn บัส 1 ป้าย · ~¥600','🚂 <b>Kyoto Railway Museum</b> / 🐠 <b>Kyoto Aquarium</b> — โซนใกล้โรงแรม (JR 1 สถานี) ในร่มทั้งหมด','🍜 เที่ยง Ramen Street ชั้น 10 ของสถานี — กลับโรงแรมง่าย ๆ'] },
     2: { t:'ฝนตกวัน Arashiyama + ย้ายเข้า UC', items:['🎫 Torokko 当日券หมด (ไม่ใช่ฝน): ป่าไผ่ 08:50 แทน (โล่งสุดของวัน) แล้ว JR ตรง Kameoka ขึ้นเรือรอบเดิม — แผนไม่พัง','🚂 <b>Kyoto Railway Museum</b> — รถไฟจริง 50+ คัน จำลองขับขี่ขบวนไอน้ำได้ (เด็ก 5 ขวบชอบมาก) · JR จาก Saga-Arashiyama 1 สถานีถึง Umekoji-Kyotonishi · ~¥1,500/ผู้ใหญ่ เด็ก ~¥200–500','🐠 <b>Kyoto Aquarium</b> — อยู่ข้างกัน ในร่มทั้งหมด (นากยักษ์ + แมงกะพรุน) · ~¥2,400/ผู้ใหญ่','🚣 เรือ Hozugawa ยกเลิกถ้าพายุ/น้ำหลาก (คืนเงิน/เลื่อนตามเงื่อนไข) — เที่ยวในร่มแทน (หรือลิง Iwatayama ถ้าฝนปรอย) แล้วย้ายเข้า UC ตามแผน · ฝนปรอย: ป่าไผ่/Tenryu-ji เดินได้ปกติ'] },
     3: { t:'วัน USJ — ฝนตก / อยากเปลี่ยน', items:['🌧️ ฝนปรอยยังคุ้ม: โซนในร่มเยอะ (Minion Park, ครึ่งในของ Nintendo World) — พกร่มซื้อหน้าประตู','🔄 ฝนหนักทั้งวัน: กด "ย้ายกิจกรรม" สลับ USJ กับ Kaiyukan (วันพุธ) — Kaiyukan ในร่มทั้งหมด · ระวังราคาตั๋ว USJ ต่างวัน','🧒 ทางเลือกในร่มแทน: <b>Kids Plaza Osaka</b> — พิพิธภัณฑ์เด็กเล่นสนุกทั้งวัน ใกล้สถานี Ogimachi · ~¥1,450/ผู้ใหญ่ เด็ก ม.ต้นลงมาฟรี'] },
@@ -1611,7 +1611,7 @@ function switchKyotoWhen(mode) {
   state.assign = {};
   applyModeDefaults();
   impact(mode === 'first'
-    ? `🔄 สลับเป็นพัก Kyoto คืนที่ 1–2 (Hotel Vischio ติด Kyoto Stn)${state.bayOn ? ' + Universal City คืนที่ 3–4 (3 โซน)' : ''}: วันแรก KIX → Haruka → Kyoto Stn ~21:05 เดิน 2 นาทีเช็คอิน ~21:15 · วันที่ 2 วัดน้ำใส+Gion+วัดทอง · วันที่ 3 Arashiyama+เรือ Hozugawa แล้วย้ายเข้า${state.bayOn ? ' UC' : ' Osaka'}เย็นวันที่ 3 · USJ วันที่ 4 · Kaiyukan วันที่ 5${state.bayOn ? ' แล้วย้ายเข้า Namba ค่ำ Dotonbori' : ''} · Nara วันที่ 6 · Kobe/Castle วันที่ 7 · เสาร์วันที่ 8 Minoo + ค่ำย้ายไปนอนแถวสนามบิน (Rinku)`
+    ? `🔄 สลับเป็นพัก Kyoto คืนที่ 1–2 (Hotel Vischio ติด Kyoto Stn)${state.bayOn ? ' + Universal City คืนที่ 3–4 (3 โซน)' : ''}: วันแรก KIX → Haruka → Kyoto Stn ~22:05 เดิน 2 นาทีเช็คอิน ~22:15 · วันที่ 2 วัดน้ำใส+Gion+วัดทอง · วันที่ 3 Arashiyama+เรือ Hozugawa แล้วย้ายเข้า${state.bayOn ? ' UC' : ' Osaka'}เย็นวันที่ 3 · USJ วันที่ 4 · Kaiyukan วันที่ 5${state.bayOn ? ' แล้วย้ายเข้า Namba ค่ำ Dotonbori' : ''} · Nara วันที่ 6 · Kobe/Castle วันที่ 7 · เสาร์วันที่ 8 Minoo + ค่ำย้ายไปนอนแถวสนามบิน (Rinku)`
     : '🔄 กลับเป็นพัก Kyoto คืนที่ 3–4 (2 โซน — ปิดโซน UC เพราะไม่มีช่วงคืนให้จัด): Osaka ก่อน · USJ วันที่ 3 → Kyoto ค่ำวันที่ 3 · Kyoto วันที่ 4–5 · Nara วันที่ 6 · Kobe/Castle วันที่ 7 · เสาร์วันที่ 8 Minoo + นอนแถวสนามบิน (บินกลับเช้าวันอาทิตย์)');
   saveState(); updateAll(true);
 }

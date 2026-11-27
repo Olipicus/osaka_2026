@@ -574,16 +574,16 @@ tfoot td:last-child{color:var(--accent-ink)}
         </div>
         <div class="flight__row">
           <div class="flight__end">
-            <b>10:40</b>
+            <b>11:40</b>
             <span>DMK · ดอนเมือง</span>
           </div>
           <div class="flight__arrow" aria-hidden="true"><svg><use href="#i-plane"/></svg></div>
           <div class="flight__end flight__end--end">
-            <b>18:15</b>
+            <b>19:15</b>
             <span>KIX · คันไซ (T1)</span>
           </div>
         </div>
-        <p class="flight__meta">เลขจอง <b>EBRQ8M</b> · ใช้เวลา 5 ชม. 35 น. · ถึงญี่ปุ่นแล้วต้องผ่าน ตม. และรับกระเป๋าอีก ~40 นาที</p>
+        <p class="flight__meta">เลขจอง <b>EBRQ8M</b> · ใช้เวลา 5 ชม. 35 น. · <b>เลื่อน +1 ชม.</b> (27 พ.ย. · เดิม 10:40 → 18:15) · ถึงญี่ปุ่นแล้วต้องผ่าน ตม. และรับกระเป๋าอีก ~40 นาที</p>
       </article>
 
       <article class="flight">
@@ -625,11 +625,11 @@ tfoot td:last-child{color:var(--accent-ink)}
         <span class="day__theme">บินเข้าญี่ปุ่น</span>
         <div class="day__num"><b>01</b><span>ส. 28 พ.ย.</span></div>
         <h3>กรุงเทพ → เกียวโต</h3>
-        <p class="day__date">07:30–22:00 · 10 จุด</p>
+        <p class="day__date">08:30–23:00 · 10 จุด</p>
         <ul>
-          <li>บิน XJ610 ลง KIX 18:15</li>
+          <li>บิน XJ610 ลง KIX 19:15 (เลื่อน 1 ชม.)</li>
           <li>Haruka ตรงเข้าเกียวโต</li>
-          <li>ถึงโรงแรม ~22:00</li>
+          <li>ถึงโรงแรม ~23:00</li>
         </ul>
         <div class="day__foot"><span>¥7,900–10,600</span><span class="day__go">เปิดแผน <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
       </a>
@@ -951,7 +951,7 @@ tfoot td:last-child{color:var(--accent-ink)}
   'use strict';
 
   /* ---------- countdown to departure ---------- */
-  var DEP = new Date('2026-11-28T10:40:00+07:00');
+  var DEP = new Date('2026-11-28T11:40:00+07:00');
   var countdownEl = document.getElementById('countdown');
 
   function pad(n) { return n < 10 ? '0' + n : String(n); }
