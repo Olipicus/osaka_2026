@@ -144,7 +144,7 @@
 <header>
   <div>
     <h1>🇯🇵 Osaka Trip Planner — 28 พ.ย. – 6 ธ.ค. 2026</h1>
-    <div class="sub">ผู้ใหญ่ 2 + เด็ก 5 ขวบ · Thai AirAsia X XJ614/XJ615 · ทุกอย่างเชื่อมโยงกัน: เปลี่ยนโรงแรม/ย้ายวัน = เส้นทาง + งบ + การแจ้งเตือนอัปเดตทันที</div>
+    <div class="sub">ผู้ใหญ่ 2 + เด็ก 5 ขวบ · Thai AirAsia X XJ610/XJ613 · ทุกอย่างเชื่อมโยงกัน: เปลี่ยนโรงแรม/ย้ายวัน = เส้นทาง + งบ + การแจ้งเตือนอัปเดตทันที</div>
   </div>
   <div class="tools">
     <label style="color:#fff">อัตราแลกเปลี่ยน ฿/¥</label>
@@ -721,7 +721,7 @@ function S(place, title, time, ticket, note) {
 /* ticket = {a: adult yen, c: child yen, label} หรือ null = ฟรี */
 
 const ACTIVITIES = [
-  A('flight_in', '🛬', 'เที่ยวบิน XJ614 ถึง KIX', [S('kix', 'ถึง KIX 18:15 (เวลาญี่ปุ่น)', '18:15', null, 'DMK 10:40 → KIX 18:15 · immigration ~1 ชม. → ออกจากสนามบิน ~19:15')], { movable:false, fixedDay:0, startsAt:'kix' }),
+  A('flight_in', '🛬', 'เที่ยวบิน XJ610 ถึง KIX', [S('kix', 'ถึง KIX 18:15 (เวลาญี่ปุ่น)', '18:15', null, 'DMK 10:40 → KIX 18:15 · immigration ~1 ชม. → ออกจากสนามบิน ~19:15')], { movable:false, fixedDay:0, startsAt:'kix' }),
   A('checkin_d1', '🧳', 'เข้าที่พัก — เช็คอิน + ฝากกระเป๋า', [S('hotel_base', 'เช็คอิน / ฝากกระเป๋า ก่อนออกมาเที่ยว', '20:00', null, 'บินถึง KIX 18:15 → ออกจากสนามบิน ~19:15 → ถึงโรงแรม Namba ~20:00 · ผ่านเวลาเช็คอินมาตรฐาน (15:00) แล้ว เข้าห้องได้ทันที · วางกระเป๋า ล้างหน้า แล้วออกมาหาอาหารเย็นใกล้ ๆ')], { movable:false, fixedDay:0 }),
   A('dotonbori_d1', '🍢', 'เดินเล่น Dotonbori + อาหารเย็นมื้อแรก', [S('dotonbori', 'Dotonbori', '20:30–22:00', null, 'แกงกะหรี่/ราเม็ง/ทาโกะยากิ — ร้านเด็กกินง่าย · เดินชิล ๆ ไม่รีบ แล้วกลับมาพักเร็วเพราะเด็กเหนื่อยจากเที่ยวบินบ่าย')], { movable:false, fixedDay:0, tags:['dotonbori'] }),
 
@@ -765,7 +765,7 @@ const ACTIVITIES = [
   A('illumination', '✨', 'ค่ำมื้ออำลา Dotonbori + Midosuji Illumination', [S('dotonbori', 'ถนน Midosuji — ไฟประดับยาว 4 กม.', '18:00', null, 'ฟรี · ช่วง พ.ย.–ธ.ค.'), ], { tags:['dotonbori'] }),
 
   A('rinku', '🛍️', 'ค่ำ: รับกระเป๋า → Nankai ไป Rinku Outlets', [S('rinku', 'Rinku Premium Outlets + มื้อค่ำสุดท้าย', '16:30', null, 'กลับมารับกระเป๋าที่โรงแรม Namba → Nankai ตรง Rinku Town ~40 นาที (¥760) → เช็คอินโรงแรมแถวสนามบิน แล้วเดินช้อป — OMO อยู่ติดสถานี (เดินไป outlets ~12 นาที) · ร้านเปิดถึง ~20:00')], { movable:false, fixedDay:7 }),
-  A('flight_out', '🛫', 'เช็คอิน KIX + บินกลับ XJ615', [S('kix', 'เช็คอิน 07:30 (เปิด 3 ชม.ก่อนบิน) → บิน 10:30', '07:15', null, 'ออกจากโรงแรม Rinku ~06:45 · JR/Nankai 1 สถานี 5 นาทีถึง KIX ~07:00 · ถึง DMK 15:05')], { movable:false, fixedDay:8, endsAt:true }),
+  A('flight_out', '🛫', 'เช็คอิน KIX + บินกลับ XJ613', [S('kix', 'เช็คอิน 07:30 (เปิด 3 ชม.ก่อนบิน) → บิน 10:30', '07:15', null, 'ออกจากโรงแรม Rinku ~06:45 · JR/Nankai 1 สถานี 5 นาทีถึง KIX ~07:00 · ถึง DMK 15:05')], { movable:false, fixedDay:8, endsAt:true }),
 ];
 
 function activityStops(act) {
@@ -1043,7 +1043,7 @@ function computeBudget() {
 function computeWarnings() {
   const w = [];
   if (state.shift !== 0) {
-    w.push({ lv:'error', t:`เที่ยวบินที่จองไว้คือ XJ614 วันเสาร์ 28 พ.ย. และ XJ615 วันอาทิตย์ 6 ธ.ค. — การเลื่อนทริป ${state.shift > 0 ? '+' : ''}${state.shift} วัน ต้องเปลี่ยนเที่ยวบิน (มีค่าธรรมเนียม AirAsia)` });
+    w.push({ lv:'error', t:`เที่ยวบินที่จองไว้คือ XJ610 วันเสาร์ 28 พ.ย. และ XJ613 วันอาทิตย์ 6 ธ.ค. — การเลื่อนทริป ${state.shift > 0 ? '+' : ''}${state.shift} วัน ต้องเปลี่ยนเที่ยวบิน (มีค่าธรรมเนียม AirAsia)` });
   }
   for (let d = 0; d < N_DAYS; d++) {
     const date = dayDate(d), wd = date.getDay();
@@ -1300,7 +1300,7 @@ function renderDayDetail() {
   }
   html += `<div class="tl">`;
   // จุดเริ่มต้นของวัน
-  if (d === 0) html += blockHtml('🛬', 'เริ่มวันที่สนามบิน KIX', 'เที่ยวบิน XJ614 ถึง 18:15 (เวลาญี่ปุ่น)');
+  if (d === 0) html += blockHtml('🛬', 'เริ่มวันที่สนามบิน KIX', 'เที่ยวบิน XJ610 ถึง 18:15 (เวลาญี่ปุ่น)');
   else html += blockHtml('🏨', 'เริ่มวันจากโรงแรม', `${seg.startH.name} · ${yen(seg.startH.price)}/คืน`);
   let n = 0, lastPlace = null;
   seg.items.forEach(it => {
@@ -1338,7 +1338,7 @@ function renderDayDetail() {
   } else if (lastAct.endBlock) {
     html += blockHtml(lastAct.endBlock.icon, lastAct.endBlock.title, lastAct.endBlock.sub);
   } else {
-    html += blockHtml('🛫', 'จบวันที่สนามบิน KIX', 'เช็คอิน 07:30 · บิน XJ615 10:30 → ถึง DMK 15:05');
+    html += blockHtml('🛫', 'จบวันที่สนามบิน KIX', 'เช็คอิน 07:30 · บิน XJ613 10:30 → ถึง DMK 15:05');
   }
   const bp = backupPlanFor(d);
   if (bp) html += `<details class="backupplan"><summary>🎴 แผนสำรอง — ${bp.t}</summary><ul>${bp.items.map(x => `<li>${x}</li>`).join('')}</ul></details>`;
